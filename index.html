@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL Visual Builder</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+</head>
+<body>
+<div id="app">
+  <!-- Toolbar -->
+  <div id="toolbar">
+    <button class="tool-btn primary" onclick="addTable()" title="新建表">+ 新建表</button>
+    <div class="tool-sep"></div>
+    <button class="tool-btn" onclick="importSQL()" title="导入 SQL">导入 SQL</button>
+    <button class="tool-btn" onclick="exportProject()" title="导出项目">导出 JSON</button>
+    <button class="tool-btn" onclick="importProject()" title="导入项目">导入 JSON</button>
+    <div class="tool-sep"></div>
+    <button class="tool-btn" onclick="clearCanvas()" title="清空画布">清空</button>
+    <div class="tool-sep"></div>
+    <button class="tool-btn" onclick="exportImage()" title="导出为 PNG 图片">导出图片</button>
+    <div class="tool-sep"></div>
+    <span class="tool-label">方言:</span>
+    <select class="tool-select" id="dialect" onchange="generateAllSQL()">
+      <option value="mysql">MySQL</option>
+      <option value="postgresql">PostgreSQL</option>
+      <option value="sqlite">SQLite</option>
+    </select>
+    <div class="tool-spacer"></div>
+    <span class="tool-hint">双击画布新建表 | 拖拽圆点建关系 | 滚轮缩放 | 空格+拖拽平移</span>
+    <div class="tool-sep"></div>
+    <button id="theme-btn" onclick="toggleTheme()" title="切换日/夜模式">☀</button>
+  </div>
+
+  <!-- Main Area -->
+  <div id="main">
+    <!-- Canvas -->
+    <div id="canvas-wrap">
+      <canvas id="line-canvas"></canvas>
+      <div id="canvas">
+        <div id="tables-layer"></div>
+      </div>
+      <div id="zoom-indicator">
+        <button onclick="zoomBy(-0.1)">−</button>
+        <span id="zoom-level">100%</span>
+        <button onclick="zoomBy(0.1)">+</button>
+        <button onclick="resetView()" style="font-size:11px;width:auto;padding:0 8px">重置</button>
+      </div>
+      <div id="minimap"><canvas id="minimap-canvas"></canvas></div>
+    </div>
+
+    <!-- Sidebar -->
+    <div id="sidebar">
+      <div class="sidebar-title">属性</div>
+      <div class="sidebar-content" id="sidebar-content">
+        <div class="empty-state">选中表或连线<br>查看和编辑属性</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SQL Panel -->
+  <div id="sql-panel">
+    <div class="sql-tabs">
+      <div class="sql-tab active" data-tab="select" onclick="switchSQLTab('select')">SELECT</div>
+      <div class="sql-tab" data-tab="create" onclick="switchSQLTab('create')">CREATE TABLE</div>
+    </div>
+    <div class="sql-content">
+      <button class="sql-copy" onclick="copySQL()">复制</button>
+      <div class="sql-code" id="sql-output"></div>
+    </div>
+  </div>
+</div>
+
+<script src="utils.js"></script>
+<script src="model.js"></script>
+<script src="canvas.js"></script>
+<script src="sql.js"></script>
+<script src="sidebar.js"></script>
+<script src="minimap.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
